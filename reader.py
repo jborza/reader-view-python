@@ -36,8 +36,8 @@ def url_to_text(url: str) -> tuple[str, str]:
     html_str = raw.decode("utf-8", errors="replace")
     doc = Document(html_str, url=url)
     title = doc.title() or ""
-    clean_html = doc.get_clean_html()
-    text = extract_text(clean_html)
+    summary_html = doc.summary()
+    text = extract_text(summary_html)
     return title, text
 
 

@@ -5,6 +5,7 @@ description = "Extract readable text from a URL (like Firefox Reader View)"
 requires-python = ">=3.10"
 dependencies = [
     "readability-lxml>=0.8",
+    "requests>=2.31",
 ]
 
 [project.scripts]
