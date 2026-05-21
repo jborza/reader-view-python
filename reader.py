@@ -1,32 +1,23 @@
-import gzip
-import io
 import sys
-import urllib.error
-import urllib.request
-from readability import Document
+
+import requests
 from lxml import html
+from readability import Document
 
 
 def fetch_html(url: str) -> bytes:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/130.0.0.0 Safari/537.36"
-            )
-        },
-    )
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/130.0.0.0 Safari/537.36"
+        )
+    }
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = resp.read()
-            encoding = resp.headers.get("Content-Encoding", "")
-            if "gzip" in encoding:
-                with gzip.GzipFile(fileobj=io.BytesIO(data)) as f:
-                    data = f.read()
-            return data
-    except urllib.error.URLError as e:
+        resp = requests.get(url, headers=headers, timeout=30)
+        resp.raise_for_status()
+        return resp.content
+    except requests.RequestException as e:
         raise SystemExit(f"Error fetching {url}: {e}")
 
 
